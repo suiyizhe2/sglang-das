@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from enum import Enum, IntEnum, auto
 from typing import Callable, Dict, List, Optional, Tuple
 
@@ -101,6 +102,17 @@ class DSATopKBackend(Enum):
     ) -> torch.Tensor:
         if not envs.SGLANG_DSA_FUSE_TOPK.get() or force_unfused_topk:
             return self.topk_func(logits, lengths, topk, row_starts=row_starts)
+
+        if (
+            _is_hcu
+            and self.is_sgl_kernel()
+            and os.getenv("SGLANG_HCU_EXACT_TOPK_HYBRID", "0") == "1"
+            and topk_transform_method == TopkTransformMethod.RAGGED
+            and topk_indices_offset is not None
+            and topk == 2048
+        ):
+            from sglang.srt.layers.attention.dsa.hcu_exact_topk_hybrid import exact_topk_hybrid
+            return exact_topk_hybrid(logits, lengths, topk_indices_offset, row_starts, topk)
 
         # Decode-shaped PAGED top-k for the SGL backend (plain decode AND spec
         # verify / draft-extend, whose expanded rows match the same shape) routes

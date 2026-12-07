@@ -1,0 +1,20 @@
+{
+    "base_repository":  "https://github.com/maxiaobetter/sglang-das",
+    "base_branch":  "glm5.3-w4a8",
+    "base_commit":  "e3fd5934e7ded5cc914973cf38da6898e8f54e20",
+    "tested_variant":  "early_indexer_exact_topk_static_ep8_canonical_combine",
+    "sha256":  {
+                   "python/sglang/srt/environ.py":  "dc2b68f15e0cd7e19b36c8c9c4e426695634514be2ab6b6166755f5eec4a051c",
+                   "python/sglang/srt/layers/attention/dsa/utils.py":  "03694b8de33c20a9fb0698dfb0e8b1d0f9a077f75695b38d03a9ad6b0f6ffcdc",
+                   "python/sglang/srt/disaggregation/prefill.py":  "3645c9c38039b929f95632fa04ec68ba537077a3d7ee742feab39526e21dd08b",
+                   "python/sglang/srt/disaggregation/mooncake/conn.py":  "c6713c81b93af1ea26632177d99d8b4a830b29f52026b4a001a76c2d0bc2622e",
+                   "python/sglang/srt/layers/moe/mega_moe.py":  "d18fa7c368383493115975f3828794dee6feef7624ff3a52251f3b5a809c1047",
+                   "python/sglang/srt/layers/attention/dsa/dsa_topk_backend.py":  "5c87b756cb6fe3ad3ae4165471ba96f5d2875caaa4139174e7a2c1c3452834e0",
+                   "python/sglang/srt/layers/attention/dsa/hcu_exact_topk_hybrid.py":  "0c2e83f4ac3663ee72e2bc26744772f81e1d10d98162d988aa237797a2a05294",
+                   "python/sglang/srt/layers/attention/dsa/_hcu_topk/topk_impl_hybrid.cuh":  "6cfde6fc439c5198e9eac3c0e3042da1da3e44c465de4f86bd000d4125df03f2",
+                   "python/sglang/srt/layers/attention/dsa/_hcu_topk/topk_v2_hybrid.cuh":  "f8f5dc31850dd590987e13d1057764d3f8dce46d0d7e720d64b48eab60d6da94",
+                   "examples/glm53_w4a8_three_opts/offline_expert_map.json":  "117a4b2beb49946a2bb57b1fabd56742931f0c52b6c73e604556f174ed97e816"
+               },
+    "tested_wrapper_sha256":  "19ef2a4107db4b8a67c2ebc80c0ae7ca1a201d0b539d5624e276fef4c2260f46",
+    "normalization":  "Only hcu_exact_topk_hybrid.py trailing blank lines normalized to one LF; Python AST unchanged."
+}

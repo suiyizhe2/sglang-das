@@ -791,10 +791,10 @@ def _run_standalone_hcu_w4a8_mega_moe(
         moe.experts.mega_l2_weights,
         buf,
         activation_clamp=getattr(moe.config, "swiglu_limit", None),
-        # DeepEP rounds each physical EP rank's weighted expert partial to
-        # BF16 before combining ranks. EPLB changes physical ownership; using
-        # logical expert groups here changes the reduction rounding.
-        combine_group_map=None,
+        # Offline EPLB moves experts across physical ranks. Keep the original
+        # canonical groups for BF16 partial rounding, preserving the trivial
+        # placement baseline. Identity placement keeps the rank-partial fast path.
+        combine_group_map=getattr(moe.experts, "mega_w4a8_combine_groups", None),
         **api_kwargs,
     )
     return y
